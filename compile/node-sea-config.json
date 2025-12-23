@@ -1,0 +1,5 @@
+{
+  "main": "compile/hello.js",
+  "output": "compile/node-hello.blob",
+  "disableExperimentalSEAWarning": true
+}

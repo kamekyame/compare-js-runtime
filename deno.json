@@ -1,0 +1,7 @@
+{
+  "imports": {
+    "@david/dax": "jsr:@david/dax@^0.44.1",
+    "@std/path": "jsr:@std/path@^1.1.3",
+    "prettysize": "npm:prettysize@^2.0.0"
+  }
+}
