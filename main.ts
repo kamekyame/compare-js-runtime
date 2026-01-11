@@ -11,6 +11,10 @@ class NodeConfig {
     return new this(binPath);
   }
 
+  async version() {
+    return await $`${this.binPath} -v`.text();
+  }
+
   async binary() {
     return await $.path(this.binPath).stat();
   }
@@ -39,6 +43,10 @@ class DenoConfig {
     return new this(binPath);
   }
 
+  async version() {
+    return await $`${this.binPath} --version`.text();
+  }
+
   async binary() {
     return await $.path(this.binPath).stat();
   }
@@ -61,6 +69,10 @@ class BunConfig {
     return new this(binPath);
   }
 
+  async version() {
+    return await $`${this.binPath} --version`.text();
+  }
+
   async binary() {
     return await $.path(this.binPath).stat();
   }
@@ -80,6 +92,12 @@ const [nodeConfig, denoConfig, bunConfig] = await Promise.all([
   BunConfig.init(),
 ]);
 
+const [nodeVersion, denoVersion, bunVersion] = await Promise.all([
+  nodeConfig.version(),
+  denoConfig.version(),
+  bunConfig.version(),
+]);
+
 const [nodeStat, denoStat, bunStat] = await Promise.all([
   nodeConfig.binary(),
   denoConfig.binary(),
@@ -93,6 +111,11 @@ const [nodeSeaStat, denoSeaStat, bunSeaStat] = await Promise.all([
 ]);
 
 const data = {
+  version: {
+    node: nodeVersion,
+    deno: denoVersion,
+    bun: bunVersion,
+  },
   binary: {
     node: pretty(nodeStat?.size),
     deno: pretty(denoStat?.size),
